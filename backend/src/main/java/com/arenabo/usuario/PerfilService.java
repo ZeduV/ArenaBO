@@ -23,9 +23,9 @@ public class PerfilService {
 
     /** Idempotente: si el perfil ya existe lo devuelve sin modificarlo. */
     @Transactional
-    public Perfil registrarSiNoExiste(UUID id, String email, String nombre, String telefono) {
+    public Perfil registrarSiNoExiste(UUID id, String email, String nombre, String apellido, String telefono) {
         return perfiles.findById(id).orElseGet(() ->
-                perfiles.save(Perfil.nuevoCliente(id, nombre, telefono, email, LocalDateTime.now(reloj))));
+                perfiles.save(Perfil.nuevoCliente(id, nombre, apellido, telefono, email, LocalDateTime.now(reloj))));
     }
 
     @Transactional(readOnly = true)
@@ -34,9 +34,9 @@ public class PerfilService {
     }
 
     @Transactional
-    public Perfil actualizarDatos(UUID id, String nombre, String telefono) {
+    public Perfil actualizarDatos(UUID id, String nombre, String apellido, String telefono) {
         Perfil perfil = obtener(id);
-        perfil.actualizarDatos(nombre, telefono);
+        perfil.actualizarDatos(nombre, apellido, telefono);
         return perfil;
     }
 

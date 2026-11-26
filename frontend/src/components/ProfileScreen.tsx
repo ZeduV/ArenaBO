@@ -8,6 +8,7 @@ import { errorMessage } from '@/utils/format';
 export function ProfileScreen() {
   const { perfil, setPerfil, signOut } = useAuth();
   const [nombre, setNombre] = useState(perfil?.nombre ?? '');
+  const [apellido, setApellido] = useState(perfil?.apellido ?? '');
   const [telefono, setTelefono] = useState(perfil?.telefono ?? '');
   const [busy, setBusy] = useState(false);
 
@@ -15,7 +16,7 @@ export function ProfileScreen() {
     if (!nombre.trim()) return notify('Falta el nombre', 'Ingresa tu nombre.');
     setBusy(true);
     try {
-      setPerfil(await authService.actualizarPerfil(nombre.trim(), telefono.trim()));
+      setPerfil(await authService.actualizarPerfil(nombre.trim(), apellido.trim(), telefono.trim()));
       notify('Perfil actualizado', 'Tus datos se guardaron correctamente.');
     } catch (e) {
       notify('No se pudo guardar', errorMessage(e));
@@ -31,6 +32,7 @@ export function ProfileScreen() {
     <Screen title="Mi perfil" subtitle={perfil ? `${perfil.email} · ${perfil.rol}` : undefined}>
       <Card>
         <Input label="Nombre" value={nombre} onChangeText={setNombre} autoCapitalize="words" />
+        <Input label="Apellido" value={apellido} onChangeText={setApellido} autoCapitalize="words" />
         <Input label="Teléfono" value={telefono} onChangeText={setTelefono} keyboardType="phone-pad" />
         <Button title="Guardar cambios" onPress={guardar} loading={busy} />
       </Card>

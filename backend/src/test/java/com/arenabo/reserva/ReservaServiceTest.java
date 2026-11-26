@@ -40,6 +40,7 @@ import org.mockito.Mock;
 import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.test.util.ReflectionTestUtils;
 
 /** Pruebas unitarias del flujo de reservas con todas las dependencias simuladas (Mockito). */
 @ExtendWith(MockitoExtension.class)
@@ -73,6 +74,9 @@ class ReservaServiceTest {
                 LocalTime.of(8, 0), LocalTime.of(22, 0), List.of()), admin.id());
         complejo.aprobar();
         cancha = Cancha.crear(1L, new DatosCancha("Cancha 1", new Deporte("Fútbol"), new BigDecimal("80"), null, List.of()));
+        // Las entidades no se persisten en estas pruebas: se simulan los ids que asignaría la base.
+        ReflectionTestUtils.setField(complejo, "id", 10L);
+        ReflectionTestUtils.setField(cancha, "id", 1L);
     }
 
     private void cancha_y_complejo_existen() {

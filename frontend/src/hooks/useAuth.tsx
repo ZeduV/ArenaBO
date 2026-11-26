@@ -32,9 +32,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const cargarPerfil = useCallback(async (s: Session) => {
     setError(null);
     try {
-      const meta = (s.user.user_metadata ?? {}) as { nombre?: string; telefono?: string };
+      const meta = (s.user.user_metadata ?? {}) as { nombre?: string; apellido?: string; telefono?: string };
       const nombre = meta.nombre ?? s.user.email?.split('@')[0] ?? 'Usuario';
-      setPerfil(await authService.asegurarPerfil(nombre, meta.telefono ?? ''));
+      setPerfil(await authService.asegurarPerfil(nombre, meta.apellido ?? '', meta.telefono ?? ''));
     } catch (e) {
       setPerfil(null);
       setError(errorMessage(e));

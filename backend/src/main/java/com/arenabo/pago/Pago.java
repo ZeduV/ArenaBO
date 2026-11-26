@@ -23,9 +23,10 @@ public class Pago {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "pagosid")
     private Long id;
 
-    @Column(name = "reserva_id", nullable = false, updatable = false)
+    @Column(name = "reservasid", nullable = false, updatable = false)
     private Long reservaId;
 
     @Column(name = "complejo_id", nullable = false, updatable = false)
@@ -37,7 +38,6 @@ public class Pago {
     @Column(nullable = false, updatable = false)
     private BigDecimal monto;
 
-    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private EstadoPago estado;
 
@@ -45,7 +45,7 @@ public class Pago {
 
     private String referencia;
 
-    @Column(name = "creado_en", nullable = false, updatable = false)
+    @Column(name = "fecha_pago", nullable = false, updatable = false)
     private LocalDateTime creadoEn;
 
     @Column(name = "actualizado_en", nullable = false)

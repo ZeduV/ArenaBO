@@ -6,6 +6,7 @@ export type EstadoComplejo = 'PENDIENTE' | 'APROBADO' | 'SUSPENDIDO';
 export interface Perfil {
   id: string;
   nombre: string;
+  apellido: string;
   telefono: string | null;
   email: string;
   rol: Rol;

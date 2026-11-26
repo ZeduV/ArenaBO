@@ -17,7 +17,7 @@ export default function Welcome() {
         </Body>
         {!supabaseConfigured ? (
           <Body style={{ color: colors.warning, textAlign: 'center', marginBottom: 16 } as never}>
-            Falta configurar EXPO_PUBLIC_SUPABASE_URL y EXPO_PUBLIC_SUPABASE_ANON_KEY en .env
+            Falta configurar EXPO_PUBLIC_SUPABASE_URL y EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY en .env
           </Body>
         ) : null}
         <Button title="Iniciar sesión" onPress={() => router.push('/(auth)/login')} />

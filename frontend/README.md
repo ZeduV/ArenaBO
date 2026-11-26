@@ -2,7 +2,7 @@
 
 App móvil para reservar canchas. Navegación con Expo Router y tabs distintas por rol
 (`CLIENTE`, `ADMIN_COMPLEJO`, `SUPERADMIN`). El rol sale de `GET /api/perfiles/me`.
-Supabase se usa **solo para Auth** (anon key; nunca `service_role`). Todos los datos vienen del backend
+Supabase se usa **solo para Auth** (clave publicable; nunca `service_role`). Todos los datos vienen del backend
 (contrato en `../docs/API.md`). El control de acceso visual no sustituye al del backend.
 
 ## Requisitos
@@ -21,7 +21,7 @@ Edita `.env`:
 | Variable | Descripción |
 |---|---|
 | `EXPO_PUBLIC_SUPABASE_URL` | URL del proyecto Supabase |
-| `EXPO_PUBLIC_SUPABASE_ANON_KEY` | anon key pública |
+| `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | clave publicable de Supabase |
 | `EXPO_PUBLIC_API_URL` | URL del backend. Emulador Android: `http://10.0.2.2:8080`; móvil físico: IP LAN de tu PC |
 
 Iniciar: `npx expo start` y escanear el QR con Expo Go (o pulsar `a` / `i` para emulador; `i` solo macOS).

@@ -3,12 +3,12 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient } from '@supabase/supabase-js';
 
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
-const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '';
+const publishableKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
 
-export const supabaseConfigured = url.length > 0 && anonKey.length > 0;
+export const supabaseConfigured = url.length > 0 && publishableKey.length > 0;
 
-// Solo Auth con anon key. Nunca usar service_role en el cliente.
-export const supabase = createClient(url || 'http://invalid.local', anonKey || 'missing', {
+// Solo Auth con la clave publicable. Nunca usar service_role en el cliente.
+export const supabase = createClient(url || 'http://invalid.local', publishableKey || 'missing', {
   auth: {
     storage: AsyncStorage,
     autoRefreshToken: true,

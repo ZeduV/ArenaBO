@@ -18,7 +18,11 @@ Nunca se suben credenciales. Se documentará `.env.example` en cada directorio a
 
 ## Documentación
 - [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md)
-- `docs/PRINCIPIOS_DISENO.md` (se crea al implementar el código)
+- [docs/PRINCIPIOS_DISENO.md](docs/PRINCIPIOS_DISENO.md)
 
 ## Estado
-Fase 1 (análisis y arquitectura) en curso. Pendiente: inspección del esquema de Supabase (`supabase/inspect_schema.sql`).
+Backend (Spring Boot) y frontend (Expo) implementados; typecheck del frontend y 22 tests del backend en verde. Pendiente: validar contra el esquema real de Supabase y probar de extremo a extremo.
+
+## Ejecutar
+- Backend: `cd backend && ./mvnw spring-boot:run` (en Windows `mvnw.cmd`); tests: `./mvnw test` (requiere JDK 17 y las variables de `backend/.env.example`).
+- Frontend: `cd frontend && npm install && npm start` (variables en `frontend/.env.example`).

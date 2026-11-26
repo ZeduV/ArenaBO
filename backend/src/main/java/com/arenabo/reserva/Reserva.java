@@ -25,16 +25,17 @@ public class Reserva {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "reservasid")
     private Long id;
 
-    @Column(name = "cancha_id", nullable = false, updatable = false)
+    @Column(name = "canchaid", nullable = false, updatable = false)
     private Long canchaId;
 
     @Column(name = "complejo_id", nullable = false, updatable = false)
     private Long complejoId;
 
     /** Nulo en reservas manuales de clientes sin cuenta. */
-    @Column(name = "cliente_id", updatable = false)
+    @Column(name = "usuarioid", updatable = false)
     private UUID clienteId;
 
     @Column(name = "contacto_nombre")
@@ -43,16 +44,15 @@ public class Reserva {
     @Column(name = "contacto_telefono")
     private String contactoTelefono;
 
-    @Column(nullable = false, updatable = false)
+    @Column(name = "fecha_hora_inicio", nullable = false, updatable = false)
     private LocalDateTime inicio;
 
-    @Column(nullable = false, updatable = false)
+    @Column(name = "fecha_hora_fin", nullable = false, updatable = false)
     private LocalDateTime fin;
 
-    @Column(nullable = false, updatable = false)
+    @Column(name = "precio_total", nullable = false, updatable = false)
     private BigDecimal monto;
 
-    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private EstadoReserva estado;
 

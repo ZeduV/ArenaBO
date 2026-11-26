@@ -36,7 +36,7 @@ public class PerfilController {
     public PerfilDto registrar(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody PerfilRequest request) {
         UUID id = UUID.fromString(jwt.getSubject());
         return PerfilDto.de(perfilService.registrarSiNoExiste(id, jwt.getClaimAsString("email"),
-                request.nombre(), request.telefono()));
+                request.nombre(), request.apellido(), request.telefono()));
     }
 
     @GetMapping("/perfiles/me")
@@ -47,7 +47,7 @@ public class PerfilController {
     @PutMapping("/perfiles/me")
     public PerfilDto actualizar(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody PerfilRequest request) {
         return PerfilDto.de(perfilService.actualizarDatos(UUID.fromString(jwt.getSubject()),
-                request.nombre(), request.telefono()));
+                request.nombre(), request.apellido(), request.telefono()));
     }
 
     @GetMapping("/superadmin/usuarios")

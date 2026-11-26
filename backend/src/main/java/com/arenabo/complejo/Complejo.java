@@ -35,7 +35,7 @@ public class Complejo {
 
     private String descripcion;
 
-    @Column(nullable = false)
+    @Column(name = "ubicacion", nullable = false)
     private String direccion;
 
     @Column(nullable = false)

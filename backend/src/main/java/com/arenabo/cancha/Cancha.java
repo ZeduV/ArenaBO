@@ -27,9 +27,10 @@ public class Cancha {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "canchaid")
     private Long id;
 
-    @Column(name = "complejo_id", nullable = false, updatable = false)
+    @Column(name = "complejoid", nullable = false, updatable = false)
     private Long complejoId;
 
     @Column(nullable = false)

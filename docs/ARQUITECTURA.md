@@ -9,7 +9,7 @@ App móvil (Expo/React Native) --HTTPS+JWT--> Backend Spring Boot --JDBC--> Supa
         |                                          ^
         +-- Supabase Auth (login/registro) --------+ (backend valida el JWT emitido por Supabase)
 ```
-- El frontend solo usa la *anon key* para Supabase Auth. Nunca la `service_role`.
+- El frontend solo usa la *clave publicable* (publishable key) para Supabase Auth. Nunca la `service_role`.
 - Toda regla de negocio y autorización vive en el backend.
 
 ## Módulos del backend (paquete `com.arenabo`)

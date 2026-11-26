@@ -16,7 +16,7 @@ import java.util.UUID;
  * "SUPERADMIN no se asigna ni se revoca desde la aplicación".
  */
 @Entity
-@Table(name = "perfil")
+@Table(name = "usuario")
 public class Perfil {
 
     @Id
@@ -25,13 +25,15 @@ public class Perfil {
     @Column(nullable = false)
     private String nombre;
 
+    @Column(nullable = false)
+    private String apellido = "";
+
     private String telefono;
 
     @Column(nullable = false)
     private String email;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "rol_id", nullable = false)
     private Rol rol;
 
     @Column(name = "creado_en", nullable = false)
@@ -41,9 +43,10 @@ public class Perfil {
         // requerido por JPA
     }
 
-    private Perfil(UUID id, String nombre, String telefono, String email, LocalDateTime creadoEn) {
+    private Perfil(UUID id, String nombre, String apellido, String telefono, String email, LocalDateTime creadoEn) {
         this.id = id;
         this.nombre = nombre;
+        this.apellido = apellido == null ? "" : apellido.trim();
         this.telefono = telefono;
         this.email = email;
         this.rol = Rol.CLIENTE;
@@ -51,18 +54,20 @@ public class Perfil {
     }
 
     /** Todo perfil nuevo nace como CLIENTE; no existe forma de crearlo con otro rol. */
-    public static Perfil nuevoCliente(UUID id, String nombre, String telefono, String email, LocalDateTime ahora) {
+    public static Perfil nuevoCliente(UUID id, String nombre, String apellido, String telefono, String email,
+                                      LocalDateTime ahora) {
         if (id == null) {
             throw new ReglaNegocioException("El identificador del usuario es obligatorio");
         }
         validarTexto(nombre, "El nombre es obligatorio");
         validarTexto(email, "El correo es obligatorio");
-        return new Perfil(id, nombre.trim(), telefono, email.trim(), ahora);
+        return new Perfil(id, nombre.trim(), apellido, telefono, email.trim(), ahora);
     }
 
-    public void actualizarDatos(String nuevoNombre, String nuevoTelefono) {
+    public void actualizarDatos(String nuevoNombre, String nuevoApellido, String nuevoTelefono) {
         validarTexto(nuevoNombre, "El nombre es obligatorio");
         this.nombre = nuevoNombre.trim();
+        this.apellido = nuevoApellido == null ? "" : nuevoApellido.trim();
         this.telefono = nuevoTelefono;
     }
 
@@ -91,6 +96,10 @@ public class Perfil {
 
     public String getNombre() {
         return nombre;
+    }
+
+    public String getApellido() {
+        return apellido;
     }
 
     public String getTelefono() {
