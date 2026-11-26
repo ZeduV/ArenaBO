@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: arenabo-backend
+  datasource:
+    # Credenciales SOLO por variables de entorno (ver .env.example)
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: America/La_Paz
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+arenabo:
+  zona-horaria: America/La_Paz
+  seguridad:
+    # Secreto JWT de Supabase (Project Settings > API > JWT Secret) para HS256.
+    jwt-secret: ${SUPABASE_JWT_SECRET:}
+    # Alternativa para proyectos con claves asimétricas: https://<proyecto>.supabase.co/auth/v1/.well-known/jwks.json
+    jwks-uri: ${SUPABASE_JWKS_URI:}
+    cors-origenes: ${CORS_ORIGENES:*}
+  reservas:
+    horas-minimas-para-cancelar: 2
+    horas-maximas-por-reserva: 4
+  pagos:
+    pasarela: manual

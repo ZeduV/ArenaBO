@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "ArenaBO",
+    "slug": "arenabo",
+    "version": "1.0.0",
+    "scheme": "arenabo",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B1410",
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": false }
+  }
+}
