@@ -3,10 +3,9 @@ package com.arenabo.deporte;
 import com.arenabo.exception.ConflictoException;
 import com.arenabo.exception.RecursoNoEncontradoException;
 import com.arenabo.exception.ReglaNegocioException;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,7 +40,11 @@ public class DeporteService {
 
     @Transactional(readOnly = true)
     public Map<Long, String> nombresPorId() {
-        return deportes.findAll().stream().collect(Collectors.toMap(Deporte::getId, Deporte::getNombre));
+        Map<Long, String> mapa = new HashMap<>();
+        for (Deporte d : deportes.findAll()) {
+            mapa.put(d.getId(), d.getNombre());
+        }
+        return mapa;
     }
 
     @Transactional

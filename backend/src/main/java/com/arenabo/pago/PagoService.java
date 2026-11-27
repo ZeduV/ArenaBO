@@ -1,7 +1,6 @@
 package com.arenabo.pago;
 
 import com.arenabo.complejo.ComplejoService;
-import com.arenabo.exception.AccesoDenegadoException;
 import com.arenabo.exception.RecursoNoEncontradoException;
 import com.arenabo.exception.ReglaNegocioException;
 import com.arenabo.pago.PasarelaPago.ConfirmacionPago;
@@ -11,14 +10,14 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Registro y seguimiento de pagos. No conoce reservas: las referencia solo por id. */
+/** Registro y seguimiento de pagos. Usa la interfaz PasarelaPago (polimorfismo). */
 @Service
 public class PagoService {
 
@@ -65,13 +64,16 @@ public class PagoService {
         return pago;
     }
 
-    /** Al cancelar una reserva, sus pagos pendientes dejan de esperar cobro. */
+    /** Al cancelar una reserva, sus pagos pendientes se rechazan automáticamente. */
     @Transactional
     public void rechazarPendientesDeReserva(Long reservaId) {
         LocalDateTime ahora = LocalDateTime.now(reloj);
-        pagos.findByReservaId(reservaId).stream()
-                .filter(Pago::estaPendiente)
-                .forEach(p -> p.rechazar(ahora));
+        List<Pago> pagosDeReserva = pagos.findByReservaId(reservaId);
+        for (Pago pago : pagosDeReserva) {
+            if (pago.estaPendiente()) {
+                pago.rechazar(ahora);
+            }
+        }
     }
 
     @Transactional(readOnly = true)
@@ -87,11 +89,14 @@ public class PagoService {
 
     @Transactional(readOnly = true)
     public Map<Long, EstadoPago> estadosPorReserva(Collection<Long> reservaIds) {
+        Map<Long, EstadoPago> resultado = new HashMap<>();
         if (reservaIds.isEmpty()) {
-            return Map.of();
+            return resultado;
         }
-        return pagos.findByReservaIdIn(reservaIds).stream()
-                .collect(Collectors.toMap(Pago::getReservaId, Pago::getEstado, (a, b) -> a));
+        for (Pago pago : pagos.findByReservaIdIn(reservaIds)) {
+            resultado.putIfAbsent(pago.getReservaId(), pago.getEstado());
+        }
+        return resultado;
     }
 
     @Transactional(readOnly = true)

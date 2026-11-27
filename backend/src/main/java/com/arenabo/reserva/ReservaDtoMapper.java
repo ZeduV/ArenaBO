@@ -1,19 +1,18 @@
 package com.arenabo.reserva;
 
-import com.arenabo.cancha.Cancha;
 import com.arenabo.cancha.CanchaService;
-import com.arenabo.complejo.Complejo;
 import com.arenabo.complejo.ComplejoService;
 import com.arenabo.pago.EstadoPago;
 import com.arenabo.pago.PagoService;
 import com.arenabo.reserva.dto.ReservaDto;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Arma ReservaDto enriquecidos (nombres y estado de pago) con consultas por lote. */
+/** Convierte entidades Reserva a ReservaDto agregando el nombre de cancha, complejo y estado de pago. */
 @Component
 public class ReservaDtoMapper {
 
@@ -29,16 +28,39 @@ public class ReservaDtoMapper {
 
     @Transactional(readOnly = true)
     public List<ReservaDto> aDtos(List<Reserva> lista) {
-        Map<Long, EstadoPago> pagos = pagoService.estadosPorReserva(lista.stream().map(Reserva::getId).toList());
-        Map<Long, String> canchas = new HashMap<>();
-        Map<Long, String> complejos = new HashMap<>();
-        return lista.stream().map(r -> {
-            String cancha = canchas.computeIfAbsent(r.getCanchaId(), id -> canchaService.obtener(id).getNombre());
-            String complejo = complejos.computeIfAbsent(r.getComplejoId(), id -> complejoService.obtener(id).getNombre());
-            return new ReservaDto(r.getId(), r.getCanchaId(), cancha, r.getComplejoId(), complejo, r.getClienteId(),
-                    r.getContactoNombre(), r.getContactoTelefono(), r.getInicio(), r.getFin(), r.getMonto(),
-                    r.getEstado(), pagos.get(r.getId()), r.getCreadaEn());
-        }).toList();
+        List<Long> ids = new ArrayList<>();
+        for (Reserva r : lista) {
+            ids.add(r.getId());
+        }
+        Map<Long, EstadoPago> pagos = pagoService.estadosPorReserva(ids);
+        Map<Long, String> nombresCanchas = new HashMap<>();
+        Map<Long, String> nombresComplejos = new HashMap<>();
+
+        List<ReservaDto> resultado = new ArrayList<>();
+        for (Reserva r : lista) {
+            if (!nombresCanchas.containsKey(r.getCanchaId())) {
+                nombresCanchas.put(r.getCanchaId(), canchaService.obtener(r.getCanchaId()).getNombre());
+            }
+            if (!nombresComplejos.containsKey(r.getComplejoId())) {
+                nombresComplejos.put(r.getComplejoId(), complejoService.obtener(r.getComplejoId()).getNombre());
+            }
+            resultado.add(new ReservaDto(
+                    r.getId(),
+                    r.getCanchaId(),
+                    nombresCanchas.get(r.getCanchaId()),
+                    r.getComplejoId(),
+                    nombresComplejos.get(r.getComplejoId()),
+                    r.getClienteId(),
+                    r.getContactoNombre(),
+                    r.getContactoTelefono(),
+                    r.getInicio(),
+                    r.getFin(),
+                    r.getMonto(),
+                    r.getEstado(),
+                    pagos.get(r.getId()),
+                    r.getCreadaEn()));
+        }
+        return resultado;
     }
 
     public ReservaDto aDto(Reserva reserva) {

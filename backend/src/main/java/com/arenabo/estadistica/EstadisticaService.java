@@ -16,15 +16,15 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
-import java.util.Comparator;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
-import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Calcula estadísticas combinando los servicios de otros módulos (solo lectura). */
+/** Calcula estadísticas usando bucles y mapas simples. */
 @Service
 public class EstadisticaService {
 
@@ -61,15 +61,18 @@ public class EstadisticaService {
                 reservas.size(),
                 pagoService.ingresos(complejoId, inicio, fin),
                 calcularOcupacion(complejo, reservas, inicio, fin),
-                reservasPorFecha(reservas),
-                canchasMasSolicitadas(reservas));
+                agruparPorFecha(reservas),
+                calcularCanchasMasSolicitadas(reservas));
     }
 
     @Transactional(readOnly = true)
     public EstadisticasGeneralesDto generales() {
         LocalDateTime haceUnaSemana = LocalDateTime.now(reloj).minusDays(7);
-        return new EstadisticasGeneralesDto(perfilService.contar(), complejoService.contarAprobados(),
-                reservaConsulta.contarTodas(), reservaConsulta.contarCreadasDesde(haceUnaSemana),
+        return new EstadisticasGeneralesDto(
+                perfilService.contar(),
+                complejoService.contarAprobados(),
+                reservaConsulta.contarTodas(),
+                reservaConsulta.contarCreadasDesde(haceUnaSemana),
                 pagoService.ingresosTotales());
     }
 
@@ -82,7 +85,6 @@ public class EstadisticaService {
         }
     }
 
-    /** Horas reservadas ÷ horas ofrecidas (canchas activas × horas de apertura × días), en %. */
     private double calcularOcupacion(Complejo complejo, List<Reserva> reservas, LocalDate desde, LocalDate hasta) {
         long dias = ChronoUnit.DAYS.between(desde, hasta) + 1;
         long horasDiarias = Duration.between(complejo.getHoraApertura(), complejo.getHoraCierre()).toHours();
@@ -90,24 +92,47 @@ public class EstadisticaService {
         if (horasOfrecidas == 0) {
             return 0.0;
         }
-        long horasReservadas = reservas.stream().mapToLong(Reserva::duracionEnHoras).sum();
+        long horasReservadas = 0;
+        for (Reserva r : reservas) {
+            horasReservadas += r.duracionEnHoras();
+        }
         double porcentaje = 100.0 * horasReservadas / horasOfrecidas;
         return Math.round(Math.min(porcentaje, 100.0) * 10.0) / 10.0;
     }
 
-    private List<ReservasPorFecha> reservasPorFecha(List<Reserva> reservas) {
-        Map<LocalDate, Long> conteo = reservas.stream()
-                .collect(Collectors.groupingBy(r -> r.getInicio().toLocalDate(), TreeMap::new, Collectors.counting()));
-        return conteo.entrySet().stream().map(e -> new ReservasPorFecha(e.getKey(), e.getValue())).toList();
+    private List<ReservasPorFecha> agruparPorFecha(List<Reserva> reservas) {
+        Map<LocalDate, Long> conteoPorDia = new TreeMap<>();
+        for (Reserva r : reservas) {
+            LocalDate fecha = r.getInicio().toLocalDate();
+            long actual = conteoPorDia.getOrDefault(fecha, 0L);
+            conteoPorDia.put(fecha, actual + 1);
+        }
+
+        List<ReservasPorFecha> resultado = new ArrayList<>();
+        for (Map.Entry<LocalDate, Long> entrada : conteoPorDia.entrySet()) {
+            resultado.add(new ReservasPorFecha(entrada.getKey(), entrada.getValue()));
+        }
+        return resultado;
     }
 
-    private List<CanchaSolicitada> canchasMasSolicitadas(List<Reserva> reservas) {
-        return reservas.stream()
-                .collect(Collectors.groupingBy(Reserva::getCanchaId, Collectors.counting()))
-                .entrySet().stream()
-                .sorted(Map.Entry.<Long, Long>comparingByValue(Comparator.reverseOrder()))
-                .limit(TOP_CANCHAS)
-                .map(e -> new CanchaSolicitada(e.getKey(), canchaService.obtener(e.getKey()).getNombre(), e.getValue()))
-                .toList();
+    private List<CanchaSolicitada> calcularCanchasMasSolicitadas(List<Reserva> reservas) {
+        Map<Long, Long> conteoPorCancha = new HashMap<>();
+        for (Reserva r : reservas) {
+            long actual = conteoPorCancha.getOrDefault(r.getCanchaId(), 0L);
+            conteoPorCancha.put(r.getCanchaId(), actual + 1);
+        }
+
+        List<CanchaSolicitada> lista = new ArrayList<>();
+        for (Map.Entry<Long, Long> entrada : conteoPorCancha.entrySet()) {
+            Long canchaId = entrada.getKey();
+            String nombre = canchaService.obtener(canchaId).getNombre();
+            lista.add(new CanchaSolicitada(canchaId, nombre, entrada.getValue()));
+        }
+
+        lista.sort((a, b) -> Long.compare(b.reservas(), a.reservas()));
+        if (lista.size() > TOP_CANCHAS) {
+            return lista.subList(0, TOP_CANCHAS);
+        }
+        return lista;
     }
 }

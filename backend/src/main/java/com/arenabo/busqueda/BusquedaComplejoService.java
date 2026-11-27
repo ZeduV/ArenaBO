@@ -8,16 +8,14 @@ import com.arenabo.complejo.dto.ComplejoDto;
 import com.arenabo.reserva.DisponibilidadService;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.Comparator;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
-import java.util.Optional;
-import java.util.function.Predicate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Búsqueda pública de complejos. Vive en su propio módulo porque combina complejos, canchas y
- * disponibilidad: así ninguno de esos módulos depende de los otros (evita ciclos).
+ * Búsqueda pública de complejos usando bucles y condicionales simples.
  */
 @Service
 public class BusquedaComplejoService {
@@ -35,55 +33,104 @@ public class BusquedaComplejoService {
 
     @Transactional(readOnly = true)
     public List<ComplejoDto> buscar(FiltroBusqueda filtro) {
-        return complejoService.listarAprobados().stream()
-                .filter(c -> coincideConComplejo(c, filtro))
-                .map(c -> resumir(c, filtro))
-                .flatMap(Optional::stream)
-                .toList();
+        List<ComplejoDto> resultado = new ArrayList<>();
+        List<Complejo> aprobados = complejoService.listarAprobados();
+
+        for (Complejo complejo : aprobados) {
+            if (!coincideConComplejo(complejo, filtro)) {
+                continue;
+            }
+            ComplejoDto dto = construirResumen(complejo, filtro);
+            if (dto != null) {
+                resultado.add(dto);
+            }
+        }
+        return resultado;
     }
 
     @Transactional(readOnly = true)
     public ComplejoDto detalle(Long id) {
         Complejo complejo = complejoService.obtenerAprobado(id);
-        return resumir(complejo, new FiltroBusqueda(null, null, null, null, null, null, null))
-                .orElseGet(() -> ComplejoDto.conResumen(complejo, null, List.of()));
+        FiltroBusqueda sinFiltros = new FiltroBusqueda(null, null, null, null, null, null, null);
+        ComplejoDto dto = construirResumen(complejo, sinFiltros);
+        if (dto == null) {
+            return ComplejoDto.conResumen(complejo, null, List.of());
+        }
+        return dto;
     }
 
     private boolean coincideConComplejo(Complejo c, FiltroBusqueda f) {
-        boolean ciudadOk = f.ciudad() == null || f.ciudad().isBlank() || c.getCiudad().equalsIgnoreCase(f.ciudad().trim());
-        boolean textoOk = f.texto() == null || f.texto().isBlank()
-                || c.getNombre().toLowerCase().contains(f.texto().trim().toLowerCase());
-        return ciudadOk && textoOk;
+        if (f.ciudad() != null && !f.ciudad().isBlank()) {
+            if (!c.getCiudad().equalsIgnoreCase(f.ciudad().trim())) {
+                return false;
+            }
+        }
+        if (f.texto() != null && !f.texto().isBlank()) {
+            String buscado = f.texto().trim().toLowerCase();
+            if (!c.getNombre().toLowerCase().contains(buscado)) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    /** Devuelve el complejo con precio y deportes si alguna de sus canchas cumple los filtros. */
-    private Optional<ComplejoDto> resumir(Complejo complejo, FiltroBusqueda filtro) {
+    /** Devuelve el complejo con su precio mínimo y lista de deportes, o null si no cumple los filtros. */
+    private ComplejoDto construirResumen(Complejo complejo, FiltroBusqueda filtro) {
         List<Cancha> todas = canchaService.listarActivasSinVerificar(complejo.getId());
-        List<Cancha> validas = todas.stream().filter(cumple(filtro, complejo)).toList();
-        boolean hayCriteriosDeCancha = filtro.deporteId() != null || filtro.precioMin() != null
-                || filtro.precioMax() != null || (filtro.fecha() != null && filtro.hora() != null);
-        if (hayCriteriosDeCancha && validas.isEmpty()) {
-            return Optional.empty();
+        List<Cancha> validas = new ArrayList<>();
+
+        for (Cancha cancha : todas) {
+            if (cumpleFiltrosDeCancha(cancha, filtro, complejo)) {
+                validas.add(cancha);
+            }
         }
-        BigDecimal precioDesde = validas.stream().map(Cancha::getPrecioHora).min(Comparator.naturalOrder()).orElse(null);
-        List<String> deportes = validas.stream().map(c -> c.getDeporte().getNombre()).distinct().sorted().toList();
-        return Optional.of(ComplejoDto.conResumen(complejo, precioDesde, deportes));
+
+        boolean hayFiltroDeCancha = filtro.deporteId() != null
+                || filtro.precioMin() != null
+                || filtro.precioMax() != null
+                || (filtro.fecha() != null && filtro.hora() != null);
+
+        if (hayFiltroDeCancha && validas.isEmpty()) {
+            return null;
+        }
+
+        BigDecimal precioDesde = null;
+        List<String> deportes = new ArrayList<>();
+
+        for (Cancha cancha : validas) {
+            if (precioDesde == null || cancha.getPrecioHora().compareTo(precioDesde) < 0) {
+                precioDesde = cancha.getPrecioHora();
+            }
+            String nombreDeporte = cancha.getDeporte().getNombre();
+            if (!deportes.contains(nombreDeporte)) {
+                deportes.add(nombreDeporte);
+            }
+        }
+        Collections.sort(deportes);
+
+        return ComplejoDto.conResumen(complejo, precioDesde, deportes);
     }
 
-    private Predicate<Cancha> cumple(FiltroBusqueda f, Complejo complejo) {
-        return cancha -> (f.deporteId() == null || cancha.getDeporte().getId().equals(f.deporteId()))
-                && (f.precioMin() == null || cancha.getPrecioHora().compareTo(f.precioMin()) >= 0)
-                && (f.precioMax() == null || cancha.getPrecioHora().compareTo(f.precioMax()) <= 0)
-                && estaLibre(cancha, f, complejo);
-    }
-
-    private boolean estaLibre(Cancha cancha, FiltroBusqueda f, Complejo complejo) {
-        if (f.fecha() == null || f.hora() == null) {
-            return true;
+    private boolean cumpleFiltrosDeCancha(Cancha cancha, FiltroBusqueda f, Complejo complejo) {
+        if (f.deporteId() != null && !cancha.getDeporte().getId().equals(f.deporteId())) {
+            return false;
         }
-        LocalDateTime inicio = f.fecha().atTime(f.hora());
-        LocalDateTime fin = inicio.plusHours(1);
-        return complejo.abreEntre(inicio.toLocalTime(), fin.toLocalTime())
-                && disponibilidad.estaLibre(cancha.getId(), inicio, fin);
+        if (f.precioMin() != null && cancha.getPrecioHora().compareTo(f.precioMin()) < 0) {
+            return false;
+        }
+        if (f.precioMax() != null && cancha.getPrecioHora().compareTo(f.precioMax()) > 0) {
+            return false;
+        }
+        if (f.fecha() != null && f.hora() != null) {
+            LocalDateTime inicio = f.fecha().atTime(f.hora());
+            LocalDateTime fin = inicio.plusHours(1);
+            if (!complejo.abreEntre(inicio.toLocalTime(), fin.toLocalTime())) {
+                return false;
+            }
+            if (!disponibilidad.estaLibre(cancha.getId(), inicio, fin)) {
+                return false;
+            }
+        }
+        return true;
     }
 }

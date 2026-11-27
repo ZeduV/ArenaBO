@@ -20,7 +20,7 @@ import java.util.UUID;
  * desde PENDIENTE o CONFIRMADA). El estado solo cambia mediante estos métodos.
  */
 @Entity
-@Table(name = "reserva")
+@Table(name = "reservas")
 public class Reserva {
 
     @Id

@@ -1,7 +1,10 @@
 package com.arenabo.security;
 
+import com.arenabo.usuario.Perfil;
 import com.arenabo.usuario.PerfilRepository;
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.core.GrantedAuthority;
@@ -10,12 +13,9 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.stereotype.Component;
 
-import java.util.UUID;
-
 /**
  * Convierte un JWT válido de Supabase en una autenticación de Spring.
- * El rol se lee de la tabla perfil (no de claims del token, que el usuario podría influir),
- * por lo que cambiarlo en la BD surte efecto inmediato. Sin perfil => sin autoridades.
+ * Lee el rol del usuario desde la tabla usuario en la base de datos.
  */
 @Component
 public class PerfilJwtAuthenticationConverter implements Converter<Jwt, AbstractAuthenticationToken> {
@@ -33,9 +33,13 @@ public class PerfilJwtAuthenticationConverter implements Converter<Jwt, Abstract
 
     private List<GrantedAuthority> autoridadesDe(Jwt jwt) {
         try {
-            return perfiles.findById(UUID.fromString(jwt.getSubject()))
-                    .<List<GrantedAuthority>>map(p -> List.of(new SimpleGrantedAuthority("ROLE_" + p.getRol().name())))
-                    .orElse(List.of());
+            UUID usuarioId = UUID.fromString(jwt.getSubject());
+            Optional<Perfil> perfil = perfiles.findById(usuarioId);
+            if (perfil.isPresent()) {
+                String nombreRol = "ROLE_" + perfil.get().getRol().name();
+                return List.of(new SimpleGrantedAuthority(nombreRol));
+            }
+            return List.of();
         } catch (IllegalArgumentException subjectNoEsUuid) {
             return List.of();
         }

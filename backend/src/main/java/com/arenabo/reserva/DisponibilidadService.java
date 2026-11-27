@@ -13,7 +13,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Única fuente de verdad sobre "¿este horario está libre?" (reservas y bloqueos). */
+/** Verifica si un horario está libre revisando las reservas activas y los bloqueos de la cancha. */
 @Service
 public class DisponibilidadService {
 
@@ -34,10 +34,12 @@ public class DisponibilidadService {
 
     @Transactional(readOnly = true)
     public boolean estaLibre(Long canchaId, LocalDateTime inicio, LocalDateTime fin) {
-        return !reservas.existeSolape(canchaId, inicio, fin) && !bloqueos.existeSolape(canchaId, inicio, fin);
+        boolean hayReserva = reservas.existeSolape(canchaId, inicio, fin);
+        boolean hayBloqueo = bloqueos.existeSolape(canchaId, inicio, fin);
+        return !hayReserva && !hayBloqueo;
     }
 
-    /** Franjas de una hora de un día, con su disponibilidad y el motivo si no está libre. */
+    /** Franjas de 1 hora para una fecha dada, indicando si cada hora está libre u ocupada. */
     @Transactional(readOnly = true)
     public List<FranjaDto> franjas(Long canchaId, LocalDate fecha) {
         Cancha cancha = canchaService.obtenerPublica(canchaId);
@@ -49,8 +51,11 @@ public class DisponibilidadService {
         LocalDateTime ahora = LocalDateTime.now(reloj);
 
         List<FranjaDto> franjas = new ArrayList<>();
-        for (LocalDateTime inicio = inicioDia; inicio.plusHours(1).compareTo(finDia) <= 0; inicio = inicio.plusHours(1)) {
-            franjas.add(construirFranja(inicio, inicio.plusHours(1), ocupadas, bloqueadas, ahora));
+        LocalDateTime inicio = inicioDia;
+        while (inicio.plusHours(1).compareTo(finDia) <= 0) {
+            LocalDateTime fin = inicio.plusHours(1);
+            franjas.add(construirFranja(inicio, fin, ocupadas, bloqueadas, ahora));
+            inicio = fin;
         }
         return franjas;
     }
@@ -60,11 +65,29 @@ public class DisponibilidadService {
         String motivo = null;
         if (!inicio.isAfter(ahora)) {
             motivo = "PASADO";
-        } else if (ocupadas.stream().anyMatch(r -> r.getInicio().isBefore(fin) && r.getFin().isAfter(inicio))) {
+        } else if (seCruzaConReserva(inicio, fin, ocupadas)) {
             motivo = "OCUPADO";
-        } else if (bloqueadas.stream().anyMatch(b -> b.getInicio().isBefore(fin) && b.getFin().isAfter(inicio))) {
+        } else if (seCruzaConBloqueo(inicio, fin, bloqueadas)) {
             motivo = "BLOQUEADO";
         }
         return new FranjaDto(inicio.toLocalTime(), fin.toLocalTime(), motivo == null, motivo);
+    }
+
+    private boolean seCruzaConReserva(LocalDateTime inicio, LocalDateTime fin, List<Reserva> ocupadas) {
+        for (Reserva r : ocupadas) {
+            if (r.getInicio().isBefore(fin) && r.getFin().isAfter(inicio)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean seCruzaConBloqueo(LocalDateTime inicio, LocalDateTime fin, List<BloqueoCancha> bloqueadas) {
+        for (BloqueoCancha b : bloqueadas) {
+            if (b.getInicio().isBefore(fin) && b.getFin().isAfter(inicio)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

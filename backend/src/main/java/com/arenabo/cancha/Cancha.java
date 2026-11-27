@@ -6,6 +6,7 @@ import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -17,10 +18,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Cancha de un complejo. Referencia al complejo por id (no por objeto) para mantener
- * los módulos desacoplados. Invariante: precio por hora siempre positivo.
- */
+
 @Entity
 @Table(name = "cancha")
 public class Cancha {
@@ -48,7 +46,7 @@ public class Cancha {
     @Column(nullable = false)
     private boolean activa = true;
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "cancha_foto", joinColumns = @JoinColumn(name = "cancha_id"))
     @Column(name = "url")
     private List<String> fotos = new ArrayList<>();
