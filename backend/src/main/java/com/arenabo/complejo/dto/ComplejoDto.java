@@ -7,7 +7,6 @@ import java.time.LocalTime;
 import java.util.List;
 import java.util.UUID;
 
-/** precioDesde y deportes solo se rellenan en las consultas públicas (módulo busqueda). */
 public record ComplejoDto(Long id, String nombre, String descripcion, String direccion, String ciudad,
                           Double latitud, Double longitud, LocalTime horaApertura, LocalTime horaCierre,
                           EstadoComplejo estado, UUID administradorId, List<String> fotos,
@@ -23,3 +22,4 @@ public record ComplejoDto(Long id, String nombre, String descripcion, String dir
                 c.getAdministradorId(), c.getFotos(), precioDesde, deportes);
     }
 }
+

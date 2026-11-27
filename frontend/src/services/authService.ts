@@ -11,7 +11,7 @@ export interface RegistroData {
 }
 
 export const authService = {
-  /** Devuelve true si hay sesión inmediata (sin confirmación por correo). */
+
   async registrar(d: RegistroData): Promise<boolean> {
     const { data, error } = await supabase.auth.signUp({
       email: d.email.trim(),
@@ -32,7 +32,7 @@ export const authService = {
   async logout(): Promise<void> {
     await supabase.auth.signOut();
   },
-  /** Crea el perfil CLIENTE si no existe (idempotente) y devuelve el perfil. */
+
   async asegurarPerfil(nombre: string, apellido: string, telefono: string): Promise<Perfil> {
     await api.post<Perfil>('/api/perfiles/me', { nombre, apellido, telefono });
     return api.get<Perfil>('/api/perfiles/me');
@@ -41,3 +41,4 @@ export const authService = {
   actualizarPerfil: (nombre: string, apellido: string, telefono: string) =>
     api.put<Perfil>('/api/perfiles/me', { nombre, apellido, telefono }),
 };
+

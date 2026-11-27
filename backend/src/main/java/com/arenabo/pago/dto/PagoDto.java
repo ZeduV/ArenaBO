@@ -13,3 +13,4 @@ public record PagoDto(Long id, Long reservaId, BigDecimal monto, EstadoPago esta
                 p.getReferencia(), p.getCreadoEn(), p.getActualizadoEn());
     }
 }
+

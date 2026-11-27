@@ -10,7 +10,6 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Casos de uso de canchas. La pertenencia al complejo se delega en ComplejoService. */
 @Service
 public class CanchaService {
 
@@ -54,13 +53,11 @@ public class CanchaService {
         return canchas.findByComplejoIdOrderByNombre(complejoId);
     }
 
-    /** Lista interna sin chequeo de permisos: la usan módulos que ya verificaron el acceso. */
     @Transactional(readOnly = true)
     public List<Cancha> listarActivasSinVerificar(Long complejoId) {
         return canchas.findByComplejoIdAndActivaTrueOrderByNombre(complejoId);
     }
 
-    /** Vista pública de una cancha: debe estar activa y su complejo aprobado. */
     @Transactional(readOnly = true)
     public Cancha obtenerPublica(Long id) {
         Cancha cancha = obtenerActiva(id);
@@ -99,8 +96,8 @@ public class CanchaService {
                 s.descripcion(), s.fotos());
     }
 
-    /** Solicitud con el deporte aún como id; el servicio lo resuelve y valida. */
     public record DatosCanchaSolicitud(String nombre, Long deporteId, BigDecimal precioHora, String descripcion,
                                        List<String> fotos) {
     }
 }
+

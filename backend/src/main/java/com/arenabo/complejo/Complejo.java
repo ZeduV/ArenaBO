@@ -19,10 +19,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Complejo deportivo. Protege sus invariantes: horario coherente, nombre obligatorio y
- * transiciones de estado válidas. No expone setters.
- */
 @Entity
 @Table(name = "complejo")
 public class Complejo {
@@ -65,10 +61,9 @@ public class Complejo {
     private List<String> fotos = new ArrayList<>();
 
     protected Complejo() {
-        // requerido por JPA
+
     }
 
-    /** Un complejo nuevo queda PENDIENTE hasta que el superadministrador lo apruebe. */
     public static Complejo crear(DatosComplejo datos, UUID administradorId) {
         Complejo complejo = new Complejo();
         complejo.aplicar(datos);
@@ -123,7 +118,6 @@ public class Complejo {
         return estado == EstadoComplejo.APROBADO;
     }
 
-    /** ¿El intervalo [inicio, fin] cabe dentro del horario de funcionamiento? */
     public boolean abreEntre(LocalTime inicio, LocalTime fin) {
         return !inicio.isBefore(horaApertura) && !fin.isAfter(horaCierre);
     }
@@ -191,3 +185,4 @@ public class Complejo {
         return Collections.unmodifiableList(fotos);
     }
 }
+

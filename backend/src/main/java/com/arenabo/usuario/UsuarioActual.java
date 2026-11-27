@@ -2,10 +2,6 @@ package com.arenabo.usuario;
 
 import java.util.UUID;
 
-/**
- * Identidad del usuario autenticado, ya resuelta desde el token y la base de datos.
- * Los servicios la reciben como parámetro: no dependen de Spring Security y son fáciles de probar.
- */
 public record UsuarioActual(UUID id, Rol rol) {
 
     public UsuarioActual {
@@ -22,3 +18,4 @@ public record UsuarioActual(UUID id, Rol rol) {
         return rol == Rol.ADMIN_COMPLEJO;
     }
 }
+

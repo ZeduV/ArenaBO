@@ -29,3 +29,4 @@ export function ComplejoCard({ c }: { c: Complejo }) {
     </Card>
   );
 }
+

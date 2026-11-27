@@ -9,7 +9,6 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Casos de uso sobre perfiles y roles. No conoce reservas, pagos ni complejos. */
 @Service
 public class PerfilService {
 
@@ -21,7 +20,6 @@ public class PerfilService {
         this.reloj = reloj;
     }
 
-    /** Idempotente: si el perfil ya existe lo devuelve sin modificarlo. */
     @Transactional
     public Perfil registrarSiNoExiste(UUID id, String email, String nombre, String apellido, String telefono) {
         return perfiles.findById(id).orElseGet(() ->
@@ -52,7 +50,6 @@ public class PerfilService {
         return perfil;
     }
 
-    /** Contrato usado por el módulo de complejos al asignar un administrador. */
     @Transactional(readOnly = true)
     public void exigirAdministradorDeComplejo(UUID id) {
         if (obtener(id).getRol() != Rol.ADMIN_COMPLEJO) {
@@ -65,3 +62,4 @@ public class PerfilService {
         return perfiles.count();
     }
 }
+

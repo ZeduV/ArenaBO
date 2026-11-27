@@ -39,3 +39,4 @@ public class BusquedaController {
         return busqueda.detalle(id);
     }
 }
+

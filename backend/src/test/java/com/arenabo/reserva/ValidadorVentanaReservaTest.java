@@ -59,3 +59,4 @@ class ValidadorVentanaReservaTest {
         assertDoesNotThrow(() -> validador.validarYCalcularFin(complejo, LocalDateTime.of(2030, 1, 11, 21, 0), 1));
     }
 }
+

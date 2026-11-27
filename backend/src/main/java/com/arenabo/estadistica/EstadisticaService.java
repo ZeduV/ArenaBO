@@ -24,7 +24,6 @@ import java.util.TreeMap;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Calcula estadísticas usando bucles y mapas simples. */
 @Service
 public class EstadisticaService {
 
@@ -136,3 +135,4 @@ public class EstadisticaService {
         return lista;
     }
 }
+

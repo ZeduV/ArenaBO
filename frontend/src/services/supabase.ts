@@ -7,7 +7,6 @@ const publishableKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
 
 export const supabaseConfigured = url.length > 0 && publishableKey.length > 0;
 
-// Solo Auth con la clave publicable. Nunca usar service_role en el cliente.
 export const supabase = createClient(url || 'http://invalid.local', publishableKey || 'missing', {
   auth: {
     storage: AsyncStorage,
@@ -16,3 +15,4 @@ export const supabase = createClient(url || 'http://invalid.local', publishableK
     detectSessionInUrl: false,
   },
 });
+

@@ -5,7 +5,6 @@ import java.time.LocalDateTime;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-/** Política de cancelación para clientes: hasta N horas antes del inicio. */
 @Component
 public class PoliticaCancelacion {
 
@@ -23,3 +22,4 @@ public class PoliticaCancelacion {
         }
     }
 }
+

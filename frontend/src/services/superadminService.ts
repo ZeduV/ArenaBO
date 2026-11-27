@@ -17,3 +17,4 @@ export const superadminService = {
   actualizarDeporte: (id: number, nombre: string, activo: boolean) =>
     api.put<Deporte>(`/api/superadmin/deportes/${id}`, { nombre, activo }),
 };
+

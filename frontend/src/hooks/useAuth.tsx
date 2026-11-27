@@ -59,7 +59,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setError(null);
       } else if (evento === 'SIGNED_IN') {
         setLoading(true);
-        // diferido para no bloquear el callback de supabase
+
         setTimeout(() => {
           void cargarPerfil(s).finally(() => setLoading(false));
         }, 0);
@@ -96,3 +96,4 @@ export function useAuth(): AuthState {
   if (!ctx) throw new Error('useAuth debe usarse dentro de AuthProvider');
   return ctx;
 }
+

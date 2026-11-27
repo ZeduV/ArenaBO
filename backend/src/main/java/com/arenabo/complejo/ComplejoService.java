@@ -10,7 +10,6 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Casos de uso de complejos. Es el punto de verificación de pertenencia para los demás módulos. */
 @Service
 public class ComplejoService {
 
@@ -44,7 +43,6 @@ public class ComplejoService {
         return complejos.findById(id).orElseThrow(() -> new RecursoNoEncontradoException("Complejo", id));
     }
 
-    /** Vista pública: un complejo no aprobado no existe para clientes. */
     @Transactional(readOnly = true)
     public Complejo obtenerAprobado(Long id) {
         Complejo complejo = obtener(id);
@@ -54,7 +52,6 @@ public class ComplejoService {
         return complejo;
     }
 
-    /** Devuelve el complejo solo si el usuario puede administrarlo; si no, lanza 403. */
     @Transactional(readOnly = true)
     public Complejo obtenerAdministrable(UsuarioActual usuario, Long id) {
         Complejo complejo = obtener(id);
@@ -109,3 +106,4 @@ public class ComplejoService {
         return complejos.countByEstado(EstadoComplejo.APROBADO);
     }
 }
+

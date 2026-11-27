@@ -8,3 +8,4 @@ public class AccesoDenegadoException extends ApiException {
         super(HttpStatus.FORBIDDEN, mensaje);
     }
 }
+

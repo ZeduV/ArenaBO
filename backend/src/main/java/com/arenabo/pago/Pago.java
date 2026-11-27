@@ -13,10 +13,6 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-/**
- * Registro de pago de una reserva. Máquina de estados protegida:
- * PENDIENTE → PAGADO | RECHAZADO, PAGADO → REEMBOLSADO. Nunca nace como PAGADO.
- */
 @Entity
 @Table(name = "pagos")
 public class Pago {
@@ -52,7 +48,7 @@ public class Pago {
     private LocalDateTime actualizadoEn;
 
     protected Pago() {
-        // requerido por JPA
+
     }
 
     public static Pago pendiente(Long reservaId, Long complejoId, UUID clienteId, BigDecimal monto,
@@ -74,7 +70,6 @@ public class Pago {
         return pago;
     }
 
-    /** Solo se llama tras una confirmación válida de la pasarela (ver PagoService). */
     public void marcarPagado(String metodo, String referencia, LocalDateTime ahora) {
         exigirEstado(EstadoPago.PENDIENTE, "Solo un pago pendiente puede confirmarse");
         if (metodo == null || metodo.isBlank() || referencia == null || referencia.isBlank()) {
@@ -150,3 +145,4 @@ public class Pago {
         return actualizadoEn;
     }
 }
+

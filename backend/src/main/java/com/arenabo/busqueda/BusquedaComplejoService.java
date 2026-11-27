@@ -14,9 +14,6 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Búsqueda pública de complejos usando bucles y condicionales simples.
- */
 @Service
 public class BusquedaComplejoService {
 
@@ -74,7 +71,6 @@ public class BusquedaComplejoService {
         return true;
     }
 
-    /** Devuelve el complejo con su precio mínimo y lista de deportes, o null si no cumple los filtros. */
     private ComplejoDto construirResumen(Complejo complejo, FiltroBusqueda filtro) {
         List<Cancha> todas = canchaService.listarActivasSinVerificar(complejo.getId());
         List<Cancha> validas = new ArrayList<>();
@@ -134,3 +130,4 @@ public class BusquedaComplejoService {
         return true;
     }
 }
+

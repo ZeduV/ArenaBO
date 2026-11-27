@@ -42,7 +42,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.test.util.ReflectionTestUtils;
 
-/** Pruebas unitarias del flujo de reservas con todas las dependencias simuladas (Mockito). */
 @ExtendWith(MockitoExtension.class)
 class ReservaServiceTest {
 
@@ -74,7 +73,7 @@ class ReservaServiceTest {
                 LocalTime.of(8, 0), LocalTime.of(22, 0), List.of()), admin.id());
         complejo.aprobar();
         cancha = Cancha.crear(1L, new DatosCancha("Cancha 1", new Deporte("Fútbol"), new BigDecimal("80"), null, List.of()));
-        // Las entidades no se persisten en estas pruebas: se simulan los ids que asignaría la base.
+
         ReflectionTestUtils.setField(complejo, "id", 10L);
         ReflectionTestUtils.setField(cancha, "id", 1L);
     }
@@ -153,7 +152,7 @@ class ReservaServiceTest {
 
     @Test
     void clienteNoPuedeCancelarSobre_laHoraDeInicio() {
-        LocalDateTime cercano = LocalDateTime.of(2030, 1, 10, 13, 0); // 1 h después del "ahora" fijo
+        LocalDateTime cercano = LocalDateTime.of(2030, 1, 10, 13, 0);
         Reserva reserva = Reserva.solicitar(1L, 1L, cliente.id(), cercano, cercano.plusHours(1), BigDecimal.TEN,
                 cercano.minusDays(2));
         when(reservas.findById(5L)).thenReturn(Optional.of(reserva));
@@ -183,3 +182,4 @@ class ReservaServiceTest {
         assertThrows(AccesoDenegadoException.class, () -> servicio.confirmar(admin, 5L));
     }
 }
+

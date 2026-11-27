@@ -51,3 +51,4 @@ function Dashboard({ c }: { c: Complejo }) {
 export default function AdminInicio() {
   return <WithComplejo title="Panel">{(c) => <Dashboard c={c} />}</WithComplejo>;
 }
+

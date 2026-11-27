@@ -10,3 +10,4 @@ public record PerfilDto(UUID id, String nombre, String apellido, String telefono
         return new PerfilDto(perfil.getId(), perfil.getNombre(), perfil.getApellido(), perfil.getTelefono(), perfil.getEmail(), perfil.getRol());
     }
 }
+

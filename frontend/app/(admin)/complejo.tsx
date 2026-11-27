@@ -68,3 +68,4 @@ function Form({ c }: { c: Complejo }) {
 export default function MiComplejo() {
   return <WithComplejo title="Mi complejo">{(c) => <Form key={c.id} c={c} />}</WithComplejo>;
 }
+

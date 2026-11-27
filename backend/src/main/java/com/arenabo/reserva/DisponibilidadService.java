@@ -13,7 +13,6 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Verifica si un horario está libre revisando las reservas activas y los bloqueos de la cancha. */
 @Service
 public class DisponibilidadService {
 
@@ -39,7 +38,6 @@ public class DisponibilidadService {
         return !hayReserva && !hayBloqueo;
     }
 
-    /** Franjas de 1 hora para una fecha dada, indicando si cada hora está libre u ocupada. */
     @Transactional(readOnly = true)
     public List<FranjaDto> franjas(Long canchaId, LocalDate fecha) {
         Cancha cancha = canchaService.obtenerPublica(canchaId);
@@ -91,3 +89,4 @@ public class DisponibilidadService {
         return false;
     }
 }
+

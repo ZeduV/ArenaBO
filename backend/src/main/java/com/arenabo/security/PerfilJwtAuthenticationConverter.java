@@ -13,10 +13,6 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.stereotype.Component;
 
-/**
- * Convierte un JWT válido de Supabase en una autenticación de Spring.
- * Lee el rol del usuario desde la tabla usuario en la base de datos.
- */
 @Component
 public class PerfilJwtAuthenticationConverter implements Converter<Jwt, AbstractAuthenticationToken> {
 
@@ -45,3 +41,4 @@ public class PerfilJwtAuthenticationConverter implements Converter<Jwt, Abstract
         }
     }
 }
+

@@ -8,3 +8,4 @@ public class RecursoNoEncontradoException extends ApiException {
         super(HttpStatus.NOT_FOUND, recurso + " no encontrado: " + id);
     }
 }
+

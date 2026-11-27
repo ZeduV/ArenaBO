@@ -1,4 +1,3 @@
-# Si ya hay una instancia del backend ocupando el puerto 8082, la detiene primero
 Get-NetTCPConnection -LocalPort 8082 -State Listen -ErrorAction SilentlyContinue |
     ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
 

@@ -9,7 +9,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 
-/** Intervalo en el que una cancha no se puede reservar (p. ej. mantenimiento). */
 @Entity
 @Table(name = "bloqueo_cancha")
 public class BloqueoCancha {
@@ -30,7 +29,7 @@ public class BloqueoCancha {
     private String motivo;
 
     protected BloqueoCancha() {
-        // requerido por JPA
+
     }
 
     public BloqueoCancha(Long canchaId, LocalDateTime inicio, LocalDateTime fin, String motivo) {
@@ -63,3 +62,4 @@ public class BloqueoCancha {
         return motivo;
     }
 }
+

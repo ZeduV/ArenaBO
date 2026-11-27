@@ -14,11 +14,6 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-/**
- * Reserva de una cancha. Protege sus invariantes: intervalo válido, monto positivo y
- * transiciones de estado permitidas (PENDIENTE → CONFIRMADA → FINALIZADA, y cancelación
- * desde PENDIENTE o CONFIRMADA). El estado solo cambia mediante estos métodos.
- */
 @Entity
 @Table(name = "reservas")
 public class Reserva {
@@ -34,7 +29,6 @@ public class Reserva {
     @Column(name = "complejo_id", nullable = false, updatable = false)
     private Long complejoId;
 
-    /** Nulo en reservas manuales de clientes sin cuenta. */
     @Column(name = "usuarioid", updatable = false)
     private UUID clienteId;
 
@@ -60,10 +54,9 @@ public class Reserva {
     private LocalDateTime creadaEn;
 
     protected Reserva() {
-        // requerido por JPA
+
     }
 
-    /** Reserva hecha por un cliente: queda PENDIENTE hasta que el complejo la confirme. */
     public static Reserva solicitar(Long canchaId, Long complejoId, UUID clienteId, LocalDateTime inicio,
                                     LocalDateTime fin, BigDecimal monto, LocalDateTime ahora) {
         if (clienteId == null) {
@@ -74,7 +67,6 @@ public class Reserva {
         return reserva;
     }
 
-    /** Reserva registrada por el administrador (p. ej. cliente presencial): nace CONFIRMADA. */
     public static Reserva manual(Long canchaId, Long complejoId, String contactoNombre, String contactoTelefono,
                                  LocalDateTime inicio, LocalDateTime fin, BigDecimal monto, LocalDateTime ahora) {
         if (contactoNombre == null || contactoNombre.isBlank()) {
@@ -184,3 +176,4 @@ public class Reserva {
         return creadaEn;
     }
 }
+

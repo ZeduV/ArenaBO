@@ -28,7 +28,6 @@ public class DeporteService {
         return deportes.findById(id).orElseThrow(() -> new RecursoNoEncontradoException("Deporte", id));
     }
 
-    /** Exige que el deporte exista y esté activo (se usa al crear o editar canchas). */
     @Transactional(readOnly = true)
     public Deporte obtenerActivo(Long id) {
         Deporte deporte = obtener(id);
@@ -63,3 +62,4 @@ public class DeporteService {
         return deporte;
     }
 }
+

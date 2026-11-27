@@ -11,3 +11,4 @@ export const complejoService = {
   disponibilidad: (canchaId: number, fecha: string) =>
     api.get<Disponibilidad>(`/api/canchas/${canchaId}/disponibilidad`, { fecha }, false),
 };
+

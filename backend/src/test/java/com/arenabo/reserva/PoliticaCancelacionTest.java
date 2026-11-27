@@ -28,3 +28,4 @@ class PoliticaCancelacionTest {
                 () -> politica.verificarPuedeCancelar(reserva, inicio.minusHours(1)));
     }
 }
+

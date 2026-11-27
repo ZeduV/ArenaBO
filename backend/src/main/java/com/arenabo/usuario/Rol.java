@@ -5,3 +5,4 @@ public enum Rol {
     ADMIN_COMPLEJO,
     SUPERADMIN
 }
+

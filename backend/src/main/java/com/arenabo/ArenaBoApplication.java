@@ -10,3 +10,4 @@ public class ArenaBoApplication {
         SpringApplication.run(ArenaBoApplication.class, args);
     }
 }
+

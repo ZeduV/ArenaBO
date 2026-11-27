@@ -7,10 +7,6 @@ import com.arenabo.complejo.Complejo;
 import java.time.Clock;
 import java.time.LocalDateTime;
 
-/**
- * Valida la ventana temporal pedida (inicio y duración) contra el reloj y el horario del complejo.
- * Clase aparte de ReservaService porque estas reglas cambian por motivos distintos (SRP).
- */
 @Component
 public class ValidadorVentanaReserva {
 
@@ -23,7 +19,6 @@ public class ValidadorVentanaReserva {
         this.horasMaximas = horasMaximas;
     }
 
-    /** Devuelve el fin de la reserva si la ventana es válida; si no, lanza ReglaNegocioException. */
     public LocalDateTime validarYCalcularFin(Complejo complejo, LocalDateTime inicio, int horas) {
         if (inicio == null) {
             throw new ReglaNegocioException("La fecha y hora de inicio son obligatorias");
@@ -45,3 +40,4 @@ public class ValidadorVentanaReserva {
         return fin;
     }
 }
+

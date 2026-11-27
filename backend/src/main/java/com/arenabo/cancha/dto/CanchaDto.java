@@ -12,3 +12,4 @@ public record CanchaDto(Long id, Long complejoId, String nombre, Long deporteId,
                 c.getDeporte().getNombre(), c.getPrecioHora(), c.getDescripcion(), c.getFotos(), c.isActiva());
     }
 }
+

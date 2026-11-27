@@ -4,7 +4,6 @@ spring:
   config:
     import: optional:file:.env[.properties]
   datasource:
-    # Credenciales SOLO por variables de entorno (ver .env.example)
     url: ${DB_URL}
     username: ${DB_USER}
     password: ${DB_PASSWORD}
@@ -26,9 +25,7 @@ server:
 arenabo:
   zona-horaria: America/La_Paz
   seguridad:
-    # Secreto JWT de Supabase (Project Settings > API > JWT Secret) para HS256.
     jwt-secret: ${SUPABASE_JWT_SECRET:}
-    # Alternativa para proyectos con claves asimétricas: https://<proyecto>.supabase.co/auth/v1/.well-known/jwks.json
     jwks-uri: ${SUPABASE_JWKS_URI:}
     cors-origenes: ${CORS_ORIGENES:*}
   reservas:

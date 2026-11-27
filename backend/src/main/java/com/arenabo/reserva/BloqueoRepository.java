@@ -20,3 +20,4 @@ public interface BloqueoRepository extends JpaRepository<BloqueoCancha, Long> {
 
     List<BloqueoCancha> findByCanchaIdOrderByInicio(Long canchaId);
 }
+

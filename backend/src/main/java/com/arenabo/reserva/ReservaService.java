@@ -16,11 +16,6 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Operaciones sobre reservas. Delega: horario (ValidadorVentanaReserva), disponibilidad
- * (DisponibilidadService), cancelación (PoliticaCancelacion), pagos (PagoService) y
- * permisos (ComplejoService). Aquí solo se orquesta el flujo.
- */
 @Service
 public class ReservaService {
 
@@ -92,7 +87,6 @@ public class ReservaService {
         return reserva;
     }
 
-    /** El dueño cancela sujeto a la política; el administrador del complejo puede cancelar siempre. */
     @Transactional
     public Reserva cancelar(UsuarioActual usuario, Long reservaId) {
         Reserva reserva = cargar(reservaId);
@@ -106,10 +100,6 @@ public class ReservaService {
         return reserva;
     }
 
-    /**
-     * Doble defensa contra reservas duplicadas: verificación previa (mensaje claro) y, ante una
-     * carrera entre transacciones, la restricción EXCLUDE de PostgreSQL rechaza el INSERT.
-     */
     private Reserva guardarSinSolapes(Reserva reserva) {
         if (!disponibilidad.estaLibre(reserva.getCanchaId(), reserva.getInicio(), reserva.getFin())) {
             throw new ConflictoException(HORARIO_OCUPADO);
@@ -138,3 +128,4 @@ public class ReservaService {
         return LocalDateTime.now(reloj);
     }
 }
+

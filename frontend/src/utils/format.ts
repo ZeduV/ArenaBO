@@ -21,7 +21,7 @@ export const isTime = (s: string) => /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
 export function money(n: number | null | undefined): string {
   return `Bs ${(n ?? 0).toFixed(2)}`;
 }
-/** "2026-11-26T14:00:00" -> "26/11/2026 14:00" */
+
 export function dateTime(s: string): string {
   const [d, t] = s.split('T');
   if (!d || !t) return s;
@@ -44,3 +44,4 @@ export function errorMessage(e: unknown): string {
   if (e instanceof Error) return e.message;
   return 'Ocurrió un error inesperado';
 }
+

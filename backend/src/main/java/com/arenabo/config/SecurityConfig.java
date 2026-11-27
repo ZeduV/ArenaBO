@@ -17,7 +17,6 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
-/** API sin estado: cada petición lleva su JWT. Lo no declarado explícitamente queda denegado. */
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
@@ -52,3 +51,4 @@ public class SecurityConfig {
         return fuente;
     }
 }
+

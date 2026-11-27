@@ -38,3 +38,4 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
 
     long countByCreadaEnGreaterThanEqual(LocalDateTime desde);
 }
+

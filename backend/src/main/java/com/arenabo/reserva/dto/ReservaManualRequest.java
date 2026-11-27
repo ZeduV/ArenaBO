@@ -19,3 +19,4 @@ public record ReservaManualRequest(@NotNull Long canchaId, @NotNull LocalDateTim
         return new SolicitudManual(canchaId, inicio, horas, contactoNombre, contactoTelefono);
     }
 }
+

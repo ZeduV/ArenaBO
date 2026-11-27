@@ -120,3 +120,4 @@ function Lista({ c }: { c: Complejo }) {
 export default function Canchas() {
   return <WithComplejo title="Canchas">{(c) => <Lista key={c.id} c={c} />}</WithComplejo>;
 }
+

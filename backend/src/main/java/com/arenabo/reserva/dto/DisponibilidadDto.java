@@ -5,3 +5,4 @@ import java.util.List;
 
 public record DisponibilidadDto(Long canchaId, LocalDate fecha, List<FranjaDto> franjas) {
 }
+

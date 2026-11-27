@@ -8,10 +8,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-/**
- * Disciplina deportiva. Es un dato (fila), no un enum: agregar "squash" no exige
- * tocar ni recompilar la lógica de canchas ni de reservas (principio abierto/cerrado).
- */
 @Entity
 @Table(name = "deporte")
 public class Deporte {
@@ -27,7 +23,7 @@ public class Deporte {
     private boolean activo = true;
 
     protected Deporte() {
-        // requerido por JPA
+
     }
 
     public Deporte(String nombre) {
@@ -57,3 +53,4 @@ public class Deporte {
         return activo;
     }
 }
+

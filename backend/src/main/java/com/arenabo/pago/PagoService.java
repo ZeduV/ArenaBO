@@ -17,7 +17,6 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Registro y seguimiento de pagos. Usa la interfaz PasarelaPago (polimorfismo). */
 @Service
 public class PagoService {
 
@@ -38,7 +37,6 @@ public class PagoService {
         return pagos.save(Pago.pendiente(reservaId, complejoId, clienteId, monto, LocalDateTime.now(reloj)));
     }
 
-    /** Un pago solo pasa a PAGADO si la pasarela aprueba la confirmación. */
     @Transactional
     public Pago confirmar(UsuarioActual usuario, Long pagoId, String metodo, String referencia) {
         Pago pago = obtenerAdministrable(usuario, pagoId);
@@ -64,7 +62,6 @@ public class PagoService {
         return pago;
     }
 
-    /** Al cancelar una reserva, sus pagos pendientes se rechazan automáticamente. */
     @Transactional
     public void rechazarPendientesDeReserva(Long reservaId) {
         LocalDateTime ahora = LocalDateTime.now(reloj);
@@ -115,3 +112,4 @@ public class PagoService {
         return pago;
     }
 }
+

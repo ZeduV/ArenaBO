@@ -22,3 +22,4 @@ export const adminService = {
   estadisticas: (complejoId: number, desde?: string, hasta?: string) =>
     api.get<EstadisticasComplejo>(`/api/admin/complejos/${complejoId}/estadisticas`, { desde, hasta }),
 };
+

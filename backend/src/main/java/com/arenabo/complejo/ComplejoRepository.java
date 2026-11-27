@@ -14,3 +14,4 @@ public interface ComplejoRepository extends JpaRepository<Complejo, Long> {
 
     long countByEstado(EstadoComplejo estado);
 }
+

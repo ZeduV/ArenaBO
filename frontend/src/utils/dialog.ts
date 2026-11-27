@@ -2,7 +2,7 @@ import { Alert, Platform } from 'react-native';
 
 export function notify(title: string, message?: string): void {
   if (Platform.OS === 'web') {
-    // eslint-disable-next-line no-alert
+
     globalThis.alert?.(message ? `${title}\n${message}` : title);
   } else {
     Alert.alert(title, message);
@@ -25,3 +25,4 @@ export function confirmDialog(title: string, message: string, confirmText = 'Con
     );
   });
 }
+

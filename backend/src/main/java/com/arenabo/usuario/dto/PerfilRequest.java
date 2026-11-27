@@ -9,3 +9,4 @@ public record PerfilRequest(
         @Size(max = 120) String apellido,
         @Size(max = 30) @Pattern(regexp = "^[0-9+\\- ]*$", message = "Teléfono inválido") String telefono) {
 }
+

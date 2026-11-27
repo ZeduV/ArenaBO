@@ -9,3 +9,4 @@ public interface DeporteRepository extends JpaRepository<Deporte, Long> {
 
     boolean existsByNombreIgnoreCase(String nombre);
 }
+

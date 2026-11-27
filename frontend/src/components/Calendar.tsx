@@ -9,7 +9,7 @@ export function Calendar({ value, onChange, minDate = today() }: { value: string
   const [month, setMonth] = useState(base.getMonth());
 
   const first = new Date(year, month, 1);
-  const offset = (first.getDay() + 6) % 7; // lunes = 0
+  const offset = (first.getDay() + 6) % 7;
   const days = new Date(year, month + 1, 0).getDate();
   const cells: (string | null)[] = [];
   for (let i = 0; i < offset; i++) cells.push(null);
@@ -73,3 +73,4 @@ const s = StyleSheet.create({
   day: { width: '84%', aspectRatio: 1, borderRadius: 100, alignItems: 'center', justifyContent: 'center' },
   dayText: { color: colors.text, fontSize: 14 },
 });
+

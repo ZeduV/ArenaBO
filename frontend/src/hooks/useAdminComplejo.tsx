@@ -33,3 +33,4 @@ export function useAdminComplejo(): Ctx {
   if (!c) throw new Error('useAdminComplejo fuera de AdminComplejoProvider');
   return c;
 }
+

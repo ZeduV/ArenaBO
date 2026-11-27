@@ -18,7 +18,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-
 @Entity
 @Table(name = "cancha")
 public class Cancha {
@@ -52,7 +51,7 @@ public class Cancha {
     private List<String> fotos = new ArrayList<>();
 
     protected Cancha() {
-        // requerido por JPA
+
     }
 
     public static Cancha crear(Long complejoId, DatosCancha datos) {
@@ -73,7 +72,6 @@ public class Cancha {
         this.activa = false;
     }
 
-    /** Costo total de alquilar la cancha durante {@code horas} horas. */
     public BigDecimal costoPara(int horas) {
         if (horas <= 0) {
             throw new ReglaNegocioException("La cantidad de horas debe ser positiva");
@@ -131,3 +129,4 @@ public class Cancha {
         return Collections.unmodifiableList(fotos);
     }
 }
+

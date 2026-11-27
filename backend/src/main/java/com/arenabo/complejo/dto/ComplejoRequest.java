@@ -10,7 +10,6 @@ import java.time.LocalTime;
 import java.util.List;
 import java.util.UUID;
 
-/** Cuerpo para editar (administrador) o crear (superadmin; administradorId opcional) un complejo. */
 public record ComplejoRequest(
         @NotBlank @Size(max = 120) String nombre,
         @Size(max = 2000) String descripcion,
@@ -28,3 +27,4 @@ public record ComplejoRequest(
                 horaApertura, horaCierre, fotos);
     }
 }
+

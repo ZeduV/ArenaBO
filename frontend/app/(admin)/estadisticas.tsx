@@ -78,3 +78,4 @@ function Bar({ label, value, max, wide }: { label: string; value: number; max: n
 export default function Estadisticas() {
   return <WithComplejo title="Estadísticas">{(c) => <Stats key={c.id} c={c} />}</WithComplejo>;
 }
+

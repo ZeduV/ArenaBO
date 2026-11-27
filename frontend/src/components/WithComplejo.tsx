@@ -3,7 +3,6 @@ import { useAdminComplejo } from '@/hooks/useAdminComplejo';
 import type { Complejo } from '@/types';
 import { Chip, ChipRow, Empty, ErrorView, Loading, Screen } from './ui';
 
-/** Envuelve pantallas de admin: resuelve el complejo seleccionado (varios → selector). */
 export function WithComplejo({ title, subtitle, children }: { title: string; subtitle?: string; children: (c: Complejo) => ReactNode }) {
   const { complejos, complejo, select, loading, error, reload } = useAdminComplejo();
   if (loading && !complejo) return <Screen title={title}><Loading /></Screen>;
@@ -28,3 +27,4 @@ export function WithComplejo({ title, subtitle, children }: { title: string; sub
     </Screen>
   );
 }
+

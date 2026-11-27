@@ -84,3 +84,4 @@ function Lista({ c }: { c: Complejo }) {
 export default function AdminPagos() {
   return <WithComplejo title="Pagos">{(c) => <Lista key={c.id} c={c} />}</WithComplejo>;
 }
+

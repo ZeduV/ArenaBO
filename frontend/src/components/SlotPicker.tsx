@@ -42,3 +42,4 @@ const s = StyleSheet.create({
   time: { color: colors.text, fontWeight: '700', fontSize: 14 },
   state: { fontSize: 11, marginTop: 2 },
 });
+

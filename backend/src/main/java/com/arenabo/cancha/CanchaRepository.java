@@ -11,3 +11,4 @@ public interface CanchaRepository extends JpaRepository<Cancha, Long> {
 
     long countByComplejoIdAndActivaTrue(Long complejoId);
 }
+

@@ -25,13 +25,12 @@ export function useAsync<T>(fn: () => Promise<T>, deps: DependencyList, enabled 
 
   useEffect(() => {
     if (enabled) void reload();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [...deps, enabled, reload]);
 
   return { data, loading, error, reload, setData };
 }
 
-/** Ejecuta una acción mostrando estado de "ocupado". */
 export function useAction() {
   const [busy, setBusy] = useState(false);
   const run = useCallback(async <T,>(fn: () => Promise<T>): Promise<T | undefined> => {
@@ -44,3 +43,4 @@ export function useAction() {
   }, []);
   return { busy, run };
 }
+

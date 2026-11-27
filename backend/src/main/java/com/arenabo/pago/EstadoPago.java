@@ -6,3 +6,4 @@ public enum EstadoPago {
     RECHAZADO,
     REEMBOLSADO
 }
+

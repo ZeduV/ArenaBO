@@ -7,3 +7,4 @@ export const reservaService = {
   mis: () => api.get<Reserva[]>('/api/reservas/mis'),
   cancelar: (id: number) => api.post<Reserva>(`/api/reservas/${id}/cancelar`),
 };
+

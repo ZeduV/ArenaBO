@@ -30,7 +30,6 @@ public class PerfilController {
         this.perfilService = perfilService;
     }
 
-    /** Crea el perfil CLIENTE tras el registro en Supabase Auth. El rol nunca viene del cliente. */
     @PostMapping("/perfiles/me")
     @ResponseStatus(HttpStatus.CREATED)
     public PerfilDto registrar(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody PerfilRequest request) {
@@ -62,3 +61,4 @@ public class PerfilController {
         return PerfilDto.de(perfilService.cambiarRol(id, request.rol()));
     }
 }
+

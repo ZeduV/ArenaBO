@@ -10,11 +10,6 @@ import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-/**
- * Perfil de aplicación asociado a un usuario de Supabase Auth (mismo UUID).
- * El rol solo puede cambiar mediante {@link #cambiarRol(Rol)}, que protege la invariante
- * "SUPERADMIN no se asigna ni se revoca desde la aplicación".
- */
 @Entity
 @Table(name = "usuario")
 public class Perfil {
@@ -40,7 +35,7 @@ public class Perfil {
     private LocalDateTime creadoEn;
 
     protected Perfil() {
-        // requerido por JPA
+
     }
 
     private Perfil(UUID id, String nombre, String apellido, String telefono, String email, LocalDateTime creadoEn) {
@@ -53,7 +48,6 @@ public class Perfil {
         this.creadoEn = creadoEn;
     }
 
-    /** Todo perfil nuevo nace como CLIENTE; no existe forma de crearlo con otro rol. */
     public static Perfil nuevoCliente(UUID id, String nombre, String apellido, String telefono, String email,
                                       LocalDateTime ahora) {
         if (id == null) {
@@ -118,3 +112,4 @@ public class Perfil {
         return creadoEn;
     }
 }
+

@@ -78,3 +78,4 @@ export const api = {
   put: <T>(path: string, body?: unknown) => request<T>('PUT', path, { body: body ?? {} }),
   del: <T = void>(path: string) => request<T>('DELETE', path),
 };
+

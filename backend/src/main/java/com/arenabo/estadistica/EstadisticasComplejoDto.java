@@ -14,3 +14,4 @@ public record EstadisticasComplejoDto(long totalReservas, BigDecimal ingresos, d
     public record CanchaSolicitada(Long canchaId, String nombre, long reservas) {
     }
 }
+

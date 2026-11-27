@@ -28,3 +28,4 @@ public interface PagoRepository extends JpaRepository<Pago, Long> {
     @Query("select coalesce(sum(p.monto), 0) from Pago p where p.estado = com.arenabo.pago.EstadoPago.PAGADO")
     BigDecimal sumarIngresosTotales();
 }
+

@@ -14,3 +14,4 @@ public record BloqueoDto(Long id, Long canchaId, LocalDateTime inicio, LocalDate
         return new BloqueoDto(b.getId(), b.getCanchaId(), b.getInicio(), b.getFin(), b.getMotivo());
     }
 }
+

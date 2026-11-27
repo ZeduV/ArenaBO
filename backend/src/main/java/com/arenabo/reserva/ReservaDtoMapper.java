@@ -12,7 +12,6 @@ import java.util.Map;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Convierte entidades Reserva a ReservaDto agregando el nombre de cancha, complejo y estado de pago. */
 @Component
 public class ReservaDtoMapper {
 
@@ -67,3 +66,4 @@ public class ReservaDtoMapper {
         return aDtos(List.of(reserva)).get(0);
     }
 }
+

@@ -16,10 +16,6 @@ import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtValidators;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 
-/**
- * Valida los JWT emitidos por Supabase Auth. Soporta HS256 (secreto) o JWKS (claves públicas ES256/RS256),
- * elegido por variables de entorno; si no hay ninguna, la aplicación no arranca (falla rápido).
- */
 @Configuration
 public class JwtDecoderConfig {
 
@@ -46,3 +42,4 @@ public class JwtDecoderConfig {
         return decoder;
     }
 }
+

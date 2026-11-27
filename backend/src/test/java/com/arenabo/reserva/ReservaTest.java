@@ -9,7 +9,6 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
-/** Prueba de encapsulamiento: el estado solo cambia por transiciones válidas. */
 class ReservaTest {
 
     private static final LocalDateTime AHORA = LocalDateTime.of(2030, 1, 10, 8, 0);
@@ -60,3 +59,4 @@ class ReservaTest {
                 Reserva.manual(1L, 1L, " ", null, INICIO, INICIO.plusHours(1), BigDecimal.TEN, AHORA));
     }
 }
+

@@ -3,7 +3,6 @@ package com.arenabo.pago;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 
-/** La tabla {@code pagos} guarda el estado en minúscula (check {@code pagos_estado_valido}). */
 @Converter(autoApply = true)
 public class EstadoPagoConverter implements AttributeConverter<EstadoPago, String> {
 
@@ -17,3 +16,4 @@ public class EstadoPagoConverter implements AttributeConverter<EstadoPago, Strin
         return valor == null ? null : EstadoPago.valueOf(valor.toUpperCase());
     }
 }
+

@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
-/** Traduce excepciones a respuestas HTTP consistentes sin filtrar detalles internos. */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -51,7 +50,6 @@ public class GlobalExceptionHandler {
         return construir(HttpStatus.FORBIDDEN, "No tienes permiso para esta operación", null);
     }
 
-    /** Última defensa: la BD rechazó algo que el código no previó (p. ej. EXCLUDE de reservas). */
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ErrorRespuesta> manejarIntegridad(DataIntegrityViolationException ex) {
         log.warn("Violación de integridad: {}", ex.getMostSpecificCause().getMessage());
@@ -69,3 +67,4 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(status).body(cuerpo);
     }
 }
+

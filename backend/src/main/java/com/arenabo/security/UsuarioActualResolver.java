@@ -13,7 +13,6 @@ import org.springframework.web.context.request.NativeWebRequest;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.method.support.ModelAndViewContainer;
 
-/** Permite recibir {@link UsuarioActual} directamente como parámetro en los controladores. */
 public class UsuarioActualResolver implements HandlerMethodArgumentResolver {
 
     @Override
@@ -38,3 +37,4 @@ public class UsuarioActualResolver implements HandlerMethodArgumentResolver {
         throw new AccessDeniedException("El usuario no tiene perfil registrado");
     }
 }
+

@@ -8,7 +8,6 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Consultas de solo lectura sobre reservas (listados y datos para estadísticas). */
 @Service
 public class ReservaConsultaService {
 
@@ -25,7 +24,6 @@ public class ReservaConsultaService {
         return reservas.findByClienteIdOrderByInicioDesc(clienteId);
     }
 
-    /** Reservas de un complejo (de un día si se indica fecha). Verifica que el usuario lo administre. */
     @Transactional(readOnly = true)
     public List<Reserva> delComplejo(UsuarioActual usuario, Long complejoId, LocalDate fecha) {
         complejoService.obtenerAdministrable(usuario, complejoId);
@@ -41,7 +39,6 @@ public class ReservaConsultaService {
         return reservas.findTop200ByOrderByInicioDesc();
     }
 
-    /** Reservas no canceladas con inicio entre {@code desde} y {@code hasta} (ambos inclusive). Sin chequeo de permisos. */
     @Transactional(readOnly = true)
     public List<Reserva> activasEnRango(Long complejoId, LocalDate desde, LocalDate hasta) {
         return reservas.buscarActivasEnRango(complejoId, desde.atStartOfDay(), hasta.plusDays(1).atStartOfDay());
@@ -57,3 +54,4 @@ public class ReservaConsultaService {
         return reservas.countByCreadaEnGreaterThanEqual(desde);
     }
 }
+

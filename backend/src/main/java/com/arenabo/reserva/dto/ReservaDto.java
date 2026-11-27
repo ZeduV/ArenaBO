@@ -11,3 +11,4 @@ public record ReservaDto(Long id, Long canchaId, String canchaNombre, Long compl
                          LocalDateTime fin, BigDecimal monto, EstadoReserva estado, EstadoPago estadoPago,
                          LocalDateTime creadaEn) {
 }
+

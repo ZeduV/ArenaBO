@@ -21,3 +21,4 @@ public record CanchaRequest(
         return new DatosCanchaSolicitud(nombre, deporteId, precioHora, descripcion, fotos);
     }
 }
+

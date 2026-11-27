@@ -13,3 +13,4 @@ public record CrearReservaRequest(@NotNull Long canchaId, @NotNull LocalDateTime
         return new SolicitudReserva(canchaId, inicio, horas);
     }
 }
+

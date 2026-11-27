@@ -55,3 +55,4 @@ public class DeporteController {
         return DeporteDto.de(deporteService.actualizar(id, request.nombre(), request.activo()));
     }
 }
+

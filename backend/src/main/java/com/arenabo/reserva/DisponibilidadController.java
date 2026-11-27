@@ -25,3 +25,4 @@ public class DisponibilidadController {
         return new DisponibilidadDto(canchaId, fecha, disponibilidad.franjas(canchaId, fecha));
     }
 }
+

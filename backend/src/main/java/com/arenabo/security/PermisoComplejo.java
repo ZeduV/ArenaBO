@@ -5,10 +5,6 @@ import com.arenabo.usuario.UsuarioActual;
 import java.util.UUID;
 import org.springframework.stereotype.Component;
 
-/**
- * Única regla de pertenencia de complejos: el SUPERADMIN administra todos; un ADMIN_COMPLEJO
- * solo los que tiene asignados. Recibe un UUID (no la entidad) para no acoplar security a complejo.
- */
 @Component
 public class PermisoComplejo {
 
@@ -24,3 +20,4 @@ public class PermisoComplejo {
         }
     }
 }
+

@@ -4,7 +4,6 @@ import com.arenabo.exception.ReglaNegocioException;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 
-/** Traduce el rol de la aplicación al id de la tabla {@code roles} (1 cliente, 2 administrador, 3 superadmin). */
 @Converter(autoApply = true)
 public class RolConverter implements AttributeConverter<Rol, Short> {
 
@@ -33,3 +32,4 @@ public class RolConverter implements AttributeConverter<Rol, Short> {
         };
     }
 }
+

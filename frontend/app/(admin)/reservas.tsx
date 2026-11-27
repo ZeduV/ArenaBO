@@ -124,3 +124,4 @@ function Lista({ c }: { c: Complejo }) {
 export default function AdminReservas() {
   return <WithComplejo title="Reservas">{(c) => <Lista key={c.id} c={c} />}</WithComplejo>;
 }
+

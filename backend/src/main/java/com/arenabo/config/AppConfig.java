@@ -13,7 +13,6 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration
 public class AppConfig implements WebMvcConfigurer {
 
-    /** Reloj inyectable: en pruebas se reemplaza por un reloj fijo. */
     @Bean
     public Clock reloj(@Value("${arenabo.zona-horaria:America/La_Paz}") String zona) {
         return Clock.system(ZoneId.of(zona));
@@ -24,3 +23,4 @@ public class AppConfig implements WebMvcConfigurer {
         resolvers.add(new UsuarioActualResolver());
     }
 }
+

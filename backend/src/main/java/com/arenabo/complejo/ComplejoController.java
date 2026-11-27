@@ -18,7 +18,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Solo traduce HTTP ↔ servicio: ninguna regla de negocio vive aquí. */
 @RestController
 @RequestMapping("/api")
 public class ComplejoController {
@@ -77,3 +76,4 @@ public class ComplejoController {
         return ComplejoDto.de(complejoService.asignarAdministrador(id, request.administradorId()));
     }
 }
+
